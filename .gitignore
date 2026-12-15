@@ -1,3 +1,2 @@
-# Nested repos — clone separately (see README.md)
-documentation-helper/
-Iframe/
+# Local env backups during migration (never commit secrets)
+.env.migrate-backup/
