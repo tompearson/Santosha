@@ -91,6 +91,7 @@ Secrets (`GEMINI_API_KEY`, `RAG_SERVICE_SECRET`) live in Render / Vercel / local
 |-------|-----|
 | Clone, migrate, Windows, `.env` | [SETUP.md](SETUP.md) |
 | Local dev pitfalls | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) |
+| Which vars go in which `.env` | [docs/ENV_LAYOUT.md](docs/ENV_LAYOUT.md) |
 | Ingest, Pinecone, Render | `documentation-helper/CHEATSHEET.md` |
 | HTTP API contract | `documentation-helper/docs/planning/RAG_API_CONTRACT.md` |
 | Embed architecture | `Iframe/docs/ARCHITECTURE_NOTES.md` |

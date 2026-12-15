@@ -29,7 +29,7 @@ cp Iframe/.env.example Iframe/.env
 # Fill keys; RAG_SERVICE_SECRET must match in both files
 ```
 
-Copy vector/API keys into **documentation-helper** only. Iframe only needs BFF/proxy settings.
+Copy vector/API keys into **documentation-helper** only. Iframe only needs BFF/proxy settings. Full variable list: [docs/ENV_LAYOUT.md](docs/ENV_LAYOUT.md).
 
 ---
 

@@ -32,7 +32,7 @@ git submodule update --init --recursive
 ./scripts/verify-setup.sh
 ```
 
-Never commit `.env` files. Problem symptoms: **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)**.
+Never commit `.env` files. Variable cheat sheet: **[docs/ENV_LAYOUT.md](docs/ENV_LAYOUT.md)**. Problem symptoms: **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)**.
 
 ## Prerequisites
 
