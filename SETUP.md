@@ -14,13 +14,25 @@ If you already cloned without submodules:
 git submodule update --init --recursive
 ```
 
-## Local `.env`
+## Local `.env` (two files — both required)
 
-1. Copy `Iframe/.env.example` to `Iframe/.env`.
-2. Set `RAG_SERVICE_SECRET` to the **same** value as in `documentation-helper/.env`.
-3. Run `./scripts/verify-setup.sh` to confirm secrets match.
+```bash
+./scripts/init-local-env.sh    # creates .env from examples if missing
+```
 
-Never commit `.env` files.
+| File | Purpose |
+|------|---------|
+| `documentation-helper/.env` | RAG API: Gemini, Tavily, `VECTOR_STORE`, Pinecone/Chroma, `RAG_SERVICE_SECRET` |
+| `Iframe/.env` | BFF only: `RAG_API_URL`, `RAG_SERVICE_SECRET`, `EMBED_QUERY_TIMEOUT_SECONDS` (use **45**, not 3) |
+
+`RAG_SERVICE_SECRET` must be **identical** in both.  
+**Do not** put vector-store keys only in `Iframe/.env` — uvicorn never reads that file.
+
+```bash
+./scripts/verify-setup.sh
+```
+
+Never commit `.env` files. Problem symptoms: **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)**.
 
 ## Prerequisites
 
@@ -91,3 +103,14 @@ git commit -m "Bump submodule pointers"
 ```
 
 Legacy entry (delegates to Santosha): `Iframe/scripts/start-local-demo.sh`
+
+## After changing `.env` or timeout
+
+Environment variables load **only when each process starts**. Always:
+
+```bash
+./scripts/start-demo.sh --kill
+./scripts/start-demo.sh --open
+```
+
+Hard-refresh the browser (Ctrl+Shift+R) on `/demo/` if the chat still shows an old timeout message.

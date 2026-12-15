@@ -15,7 +15,8 @@ Each submodule has its own `README.md`, remotes, and deploy targets (Render / Ve
 2. [Quick start (local demo)](#quick-start-local-demo)
 3. [How they connect](#how-they-connect)
 4. [Submodule workflow](#submodule-workflow)
-5. [Where to read more](#where-to-read-more)
+5. [Troubleshooting](#troubleshooting)
+6. [Where to read more](#where-to-read-more)
 
 ---
 
@@ -37,10 +38,11 @@ Or use [`scripts/clone.sh`](scripts/clone.sh) / [`scripts/clone.ps1`](scripts/cl
 
 ## Quick start (local demo)
 
-From **Santosha root** (after `Iframe/.env` and matching `RAG_SERVICE_SECRET` in `documentation-helper/.env`):
+From **Santosha root** (after both `.env` files exist — see [SETUP.md](SETUP.md)):
 
 ```bash
-cp Iframe/.env.example Iframe/.env   # set RAG_SERVICE_SECRET
+./scripts/init-local-env.sh          # first time: create .env from examples
+./scripts/verify-setup.sh
 ./scripts/start-demo.sh --open
 ```
 
@@ -72,11 +74,23 @@ Secrets (`GEMINI_API_KEY`, `RAG_SERVICE_SECRET`) live in Render / Vercel / local
 
 ---
 
+## Troubleshooting
+
+| Symptom | Doc |
+|---------|-----|
+| Chroma not found / degraded `/health` | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) |
+| “Did not respond within 3 seconds” | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) — restart demo after `.env` changes |
+| Wrong branch / missing `rag_api.py` | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) |
+| Windows / pipenv / ports | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) |
+
+---
+
 ## Where to read more
 
 | Topic | Doc |
 |-------|-----|
-| Clone, migrate, Windows | [SETUP.md](SETUP.md) |
+| Clone, migrate, Windows, `.env` | [SETUP.md](SETUP.md) |
+| Local dev pitfalls | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) |
 | Ingest, Pinecone, Render | `documentation-helper/CHEATSHEET.md` |
 | HTTP API contract | `documentation-helper/docs/planning/RAG_API_CONTRACT.md` |
 | Embed architecture | `Iframe/docs/ARCHITECTURE_NOTES.md` |

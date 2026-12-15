@@ -174,8 +174,14 @@ embed_timeout_status() {
   else
     log "  Query timeout (browser): not injected — open /embed/ directly or restart dev_server"
   fi
-  if [[ -f "${IFRAME_ROOT}/.env" ]] && grep -qE '^[[:space:]]*EMBED_QUERY_TIMEOUT_SECONDS=' "${IFRAME_ROOT}/.env" 2>/dev/null; then
-    log "  (.env has EMBED_QUERY_TIMEOUT_SECONDS — restart embed with --kill if you just changed it)"
+  if [[ -f "${IFRAME_ROOT}/.env" ]]; then
+    local sec
+    sec="$(grep -E '^[[:space:]]*EMBED_QUERY_TIMEOUT_SECONDS=' "${IFRAME_ROOT}/.env" 2>/dev/null | head -1 | cut -d= -f2- | tr -d '\r' || true)"
+    if [[ -n "${sec}" ]] && [[ "${sec}" =~ ^[0-9]+$ ]] && [[ "${sec}" -lt 15 ]]; then
+      log "  WARNING: EMBED_QUERY_TIMEOUT_SECONDS=${sec} is very low — use 45+ (see TROUBLESHOOTING.md)"
+    elif [[ -n "${sec}" ]]; then
+      log "  (.env EMBED_QUERY_TIMEOUT_SECONDS=${sec} — restart with --kill after changes)"
+    fi
   fi
 }
 

@@ -38,3 +38,10 @@ Do not duplicate orchestration in the index repo beyond `scripts/start-demo.sh`.
 | Iframe | `main` |
 
 Wrong branch on doc-helper → missing `rag_api.py`; `verify-setup.sh` and `start-demo.sh` will fail with hints.
+
+## Local dev pitfalls (tell the user)
+
+1. **`documentation-helper/.env` required** — not just `Iframe/.env`. Missing doc `.env` → Chroma default → `Chroma not found at chroma_db_santoshapilates`.
+2. **Two `.env` files** — vector keys in doc-helper; BFF keys in Iframe; matching `RAG_SERVICE_SECRET`.
+3. **`EMBED_QUERY_TIMEOUT_SECONDS`** — use 45+, never single-digit; after changes run `./scripts/start-demo.sh --kill` and hard-refresh the browser.
+4. **Windows** — Git Bash + `./scripts/start-demo.sh`; see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
