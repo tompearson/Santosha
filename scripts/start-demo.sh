@@ -179,13 +179,13 @@ embed_timeout_status() {
   fi
 }
 
-if [[ ! -d "${DOC_HELPER}/.git" ]]; then
+if ! git -C "${DOC_HELPER}" rev-parse --git-dir >/dev/null 2>&1; then
   log "ERROR: documentation-helper submodule missing at ${DOC_HELPER}"
   log "  git submodule update --init --recursive"
   exit 1
 fi
 
-if [[ ! -d "${IFRAME_ROOT}/.git" ]]; then
+if ! git -C "${IFRAME_ROOT}" rev-parse --git-dir >/dev/null 2>&1; then
   log "ERROR: Iframe submodule missing at ${IFRAME_ROOT}"
   log "  git submodule update --init --recursive"
   exit 1

@@ -12,10 +12,10 @@ IFR="${ROOT}/Iframe"
 
 [[ -f "${ROOT}/.gitmodules" ]] || fail "Missing .gitmodules — clone with --recurse-submodules"
 
-if [[ ! -d "${DOC}/.git" ]]; then
+if ! git -C "${DOC}" rev-parse --git-dir >/dev/null 2>&1; then
   fail "documentation-helper submodule not initialized. Run: git submodule update --init --recursive"
 fi
-if [[ ! -d "${IFR}/.git" ]]; then
+if ! git -C "${IFR}" rev-parse --git-dir >/dev/null 2>&1; then
   fail "Iframe submodule not initialized. Run: git submodule update --init --recursive"
 fi
 
